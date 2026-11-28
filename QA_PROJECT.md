@@ -92,6 +92,10 @@ Los cambios de QA en el repo **no tienen commit**:
 ## Bitácora
 Una línea por acción, la más reciente arriba: `- DD-MM-YYYY · <agente o persona> · <qué se hizo>`. Las consideraciones van con el prefijo **Ojo:**.
 
+- 28-11-2026 · Claude · Cambios de `InformeCambios.md` aplicados al `.docx` local (respaldo en `QA/Informe-QA-Dice-and-Diaries.docx.bak`); falta copiarlos a SharePoint.
+- 28-11-2026 · Claude · Revisado el informe (`Informe-QA-Dice-and-Diaries.docx`, sin modificar). Cambios de SonarCloud para copiar a mano en `InformeCambios.md` (secciones 7, 8.5, 9, 10, 11, 12, 13, 14, 16, 17 y 18). Propuestos DEF-19..22.
+- 28-11-2026 · Claude · ESLint `complexity` > 10: 20 funciones (máx. 51, `CreatureSheetPage.jsx:469`); STA-02 pasa a Fallido. DEF-18 confirmado (sin imports).
+- 28-11-2026 · Claude · **Ojo:** el informe ya tiene 18 defectos y 51 casos; quedan muchos `[COMPLETAR]` (actas, UAT, E2E nuevas, SEC-07/08, REL-01).
 - 28-11-2026 · Claude · Análisis SonarCloud extraído por API en `SonarCloudResults.md`. En `src`: 30 bugs (Reliability C), 74 smells, deuda de 313 min (0.1 %), duplicación de 0.9 %. Mantenibilidad: falta medir la complejidad por función con ESLint.
 - 28-11-2026 · Claude · **Ojo:** SonarCloud da Seguridad A con 0 vulnerabilidades, pero las pruebas dinámicas fallaron 6/6. El análisis estático no ve RLS ni contraseñas; decirlo en el informe.
 - 28-11-2026 · Claude · **Ojo:** `dice-and-diaries/coverage/` quedó versionado y SonarCloud lo analiza; agregarlo a `.gitignore` y a `sonar.exclusions`. El proyecto no tiene Quality Gate asignado.
