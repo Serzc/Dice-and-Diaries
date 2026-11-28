@@ -65,7 +65,7 @@ Ambos se generaron desde el vault de Obsidian del dueño, en `copilot/projects/Q
 1. **Nombrar a los integrantes 3 y 4** y confirmar el reparto de RF/RNF.
 2. E2E nuevas: RF-07 (permisos GM), RF-11 (visibilidad de notas), RF-14 (dados), RF-15 (susurros), RF-16 (planificador). Hoy RF-09, 10 y 12 tienen solo unitarias o E2E parciales.
 3. Seguridad: probar XSS (RNF-03) de forma dinámica en chat y notas, y la suplantación vía `localStorage` (DEF-06). Opcional: ZAP pasivo.
-4. Mantenibilidad: SonarCloud o una herramienta equivalente (complejidad, duplicación, deuda en horas), interpretación propia y propuesta de pago priorizada.
+4. Mantenibilidad: SonarCloud hecho (`SonarCloudResults.md`, con interpretación y propuesta de pago). Falta: complejidad por función con la regla `complexity` de ESLint, asignar un Quality Gate y reanalizar excluyendo `coverage/` y `QA/`.
 5. Documentos:
    - Acta de revisión 29148
    - Fichas 25023 completas
@@ -92,6 +92,10 @@ Los cambios de QA en el repo **no tienen commit**:
 ## Bitácora
 Una línea por acción, la más reciente arriba: `- DD-MM-YYYY · <agente o persona> · <qué se hizo>`. Las consideraciones van con el prefijo **Ojo:**.
 
+- 28-11-2026 · Claude · Análisis SonarCloud extraído por API en `SonarCloudResults.md`. En `src`: 30 bugs (Reliability C), 74 smells, deuda de 313 min (0.1 %), duplicación de 0.9 %. Mantenibilidad: falta medir la complejidad por función con ESLint.
+- 28-11-2026 · Claude · **Ojo:** SonarCloud da Seguridad A con 0 vulnerabilidades, pero las pruebas dinámicas fallaron 6/6. El análisis estático no ve RLS ni contraseñas; decirlo en el informe.
+- 28-11-2026 · Claude · **Ojo:** `dice-and-diaries/coverage/` quedó versionado y SonarCloud lo analiza; agregarlo a `.gitignore` y a `sonar.exclusions`. El proyecto no tiene Quality Gate asignado.
+- 28-11-2026 · Claude · **Ojo:** SonarCloud marca 38 labels sin control (S6853) y otros 11 issues de accesibilidad; contradice el informe de accesibilidad (3.3.2 con nota 4).
 - 28-11-2026 · Claude · Creado CLAUDE.md (estático) y QA_PROJECT.md (vivo).
 - 28-11-2026 · Claude · **Ojo:** el informe de accesibilidad da 4/4 a 1.4.3 (contraste) y 2.5.3 (etiqueta en nombre), pero axe falla justo en esos dos criterios (login, campañas, personajes). Hay que mencionarlo en el informe.
 - 27-11-2026 · Claude · Plan, RF/RNF reconstruidos, unitarias, integración, seguridad, axe, k6 y Supabase local (detalle arriba).
